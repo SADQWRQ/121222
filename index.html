@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مقياس تشكّل الهوية الموسع | دليل الكتب التعريفية</title>
+    <style>
+        :root {
+            --bg-main: #020617;
+            --bg-sub: #0f172a;
+            --surface: #1e293b;
+            --border-color: #38bdf8;
+            --text-light: #f8fafc;
+            --text-muted: #64748b;
+            --brand-secondary: #f59e0b; 
+            --brand-accent: #10b981; 
+            --transition: all 0.25s ease-in-out;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background-color: var(--bg-main); color: var(--text-light); line-height: 1.6; }
+        
+        .top-bar {
+            background-color: #000; color: var(--text-muted); font-size: 13px;
+            padding: 12px 8%; display: flex; justify-content: space-between; align-items: center;
+        }
+        
+        header {
+            background: linear-gradient(180deg, #000 0%, var(--bg-main) 100%);
+            color: #ffffff; padding: 40px 8%; text-align: center;
+        }
+
+        .logo-section h1 { font-size: 32px; font-weight: 800; color: var(--text-light); }
+        .logo-section p { font-size: 15px; color: var(--brand-secondary); margin-top: 8px; }
+
+        .container { max-width: 850px; margin: 30px auto; padding: 0 20px; }
+        
+        .quiz-card {
+            background-color: var(--bg-sub); border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px; padding: 40px; box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            position: relative;
+        }
+
+        .progress-bar-container {
+            background-color: var(--surface); height: 6px; border-radius: 3px;
+            margin-bottom: 30px; overflow: hidden;
+        }
+        .progress-bar {
+            background: linear-gradient(90deg, var(--border-color), var(--brand-accent));
+            width: 0%; height: 100%; transition: var(--transition);
+        }
+
+        .question-number { font-size: 14px; color: var(--border-color); font-weight: 700; margin-bottom: 10px; }
+        .question-text { font-size: 20px; font-weight: 700; margin-bottom: 25px; color: #ffffff; min-height: 60px; }
+
+        .options-list { display: grid; grid-template-columns: 1fr; gap: 12px; }
+        .option-btn {
+            background-color: var(--surface); border: 1px solid rgba(255, 255, 255, 0.02);
+            color: var(--text-light); padding: 16px 20px; border-radius: 8px; text-align: right;
+            font-size: 15px; font-weight: 600; cursor: pointer; transition: var(--transition);
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .option-btn:hover { background-color: #334155; border-color: var(--border-color); transform: translateX(-4px); }
+        .option-btn::after { content: '←'; font-size: 16px; color: var(--text-muted); }
+
+        /* لوحة عرض النتيجة وصفحة الكتاب التعريفية */
+        .result-section { display: flex; flex-direction: column; gap: 25px; }
+        .result-header { text-align: center; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 20px; }
+        .result-badge { font-size: 55px; margin-bottom: 10px; }
+        .result-title { font-size: 24px; font-weight: 800; color: var(--brand-accent); }
+        
+        .analysis-box {
+            background-color: rgba(0,0,0,0.25); border-right: 4px solid var(--brand-accent);
+            padding: 20px; border-radius: 8px; text-align: justify; font-size: 15px;
+        }
+
+        /* التصميم السينمائي لصفحة الكتاب التعريفية */
+        .book-profile {
+            background: linear-gradient(135deg, var(--surface) 0%, #020617 100%);
+            border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 30px;
+            display: grid; grid-template-columns: 180px 1fr; gap: 30px; text-align: right;
+        }
+        @media (max-width: 600px) { .book-profile { grid-template-columns: 1fr; text-align: center; } }
+
+        /* محاكاة شكل غلاف الكتاب */
+        .book-cover {
+            height: 250px; background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+            border-radius: 8px; border-left: 5px solid var(--brand-secondary);
+            box-shadow: 5px 15px 25px rgba(0,0,0,0.5);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            font-size: 60px; color: var(--brand-secondary); position: relative;
+        }
+        .book-cover::after {
+            content: 'طبعة 2026'; position: absolute; top: 10px; right: 10px;
+            font-size: 10px; background: var(--brand-secondary); color: #000; padding: 2px 6px; border-radius: 4px; font-weight: bold;
+        }
+
+        .book-info h3 { font-size: 22px; color: var(--brand-secondary); margin-bottom: 10px; font-weight: 800; }
+        .book-author { font-size: 14px; color: var(--text-muted); margin-bottom: 15px; }
+        .book-description { font-size: 15px; color: var(--text-light); text-align: justify; margin-bottom: 20px; }
+        
+        .book-chapters { background: rgba(0,0,0,0.2); padding: 15px; border-radius: 6px; border: 1px dashed rgba(255,255,255,0.1); }
+        .book-chapters h5 { color: var(--border-color); font-size: 14px; margin-bottom: 8px; font-weight: 700; }
+        .book-chapters ul { list-style: none; font-size: 13px; color: #cbd5e1; padding-right: 5px; }
+        .book-chapters ul li { margin-bottom: 5px; display: flex; align-items: center; gap: 8px; }
+        .book-chapters ul li::before { content: '📁'; font-size: 11px; }
+
+        .btn-restart {
+            background-color: transparent; border: 1px solid var(--text-muted); color: var(--text-muted);
+            padding: 10px 24px; border-radius: 6px; cursor: pointer; font-weight: bold; align-self: center;
+            transition: var(--transition); margin-top: 10px;
+        }
+        .btn-restart:hover { color: white; border-color: white; background: rgba(255,255,255,0.05); }
+
+        .hidden { display: none !important; }
+        footer { background-color: #000; color: var(--text-muted); text-align: center; padding: 25px; margin-top: 60px; font-size: 13px; }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div><span>🎯 العيادة السيكولوجية الذكية | نافذة المعرفة والوعي</span></div>
+        <div>منصة النهضة الشاملة | 2026</div>
+    </div>
+
+    <header>
+        <div class="logo-section">
+            <h1>المقياس التشخيصي المتقدم لتطور الشخصية</h1>
+            <p>مقياس متكامل مكون من 20 سؤالاً لتفكيك البناء النفسي واقتراح المرجع المعرفي المناسب لنموك</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="quiz-card">
+            
+            <div id="quizProgressContainer">
+                <div class="progress-bar-container"><div class="progress-bar" id="progressBar"></div></div>
+            </div>
+
+            <!-- واجهة الأسئلة النشطة -->
+            <div id="questionView">
+                <div class="question-number" id="questionNumber">السؤال 1 من 20</div>
+                <div class="question-text" id="questionText">جاري تهيئة الأسئلة السيكولوجية...</div>
+                <div class="options-list" id="optionsContainer"></div>
+            </div>
+
+            <!-- واجهة ظهور النتيجة المخصصة وصفحة الكتاب التعريفية كاملة -->
+            <div id="resultView" class="hidden result-section">
+                
+                <div class="result-header">
+                    <div class="result-badge" id="resultBadge">🧠</div>
+                    <div class="result-title" id="resultTitle">التقرير النهائي للنمط النفسي</div>
+                </div>
+                
+                <div class="analysis-box" id="resultAnalysis">تقرير الحالة النفسية وتفكيك السلوك البشري...</div>
+
+                <h4 style="color: var(--brand-secondary); font-size: 16px; margin-top: 10px; font-weight: 700;">📖 صفحة تعريفية بالمؤلَّف المرشح لشخصيتك:</h4>
+
+                <!-- صفحة الكتاب التعريفية البديلة للـ PDF -->
+                <div class="book-profile">
+                    <div class="book-cover" id="bookCoverIcon">📘</div>
+                    <div class="book-info">
+                        <h3 id="bookTitle">عنوان الكتاب</h3>
+                        <div class="book-author">تصنيف: دراسات سيكولوجية سلوكية معاصرة (2026)</div>
+                        <p class="book-description" id="bookDesc">نبذة تعريفية شاملة عن محتوى الكتاب وعلاقته ببنائك النفسي المكتشف...</p>
+                        
+                        <div class="book-chapters">
+                            <h5>📌 نظرة سريعة على فهرس وفصول الكتاب:</h5>
+                            <ul id="bookChaptersList">
+                                <li>الباب الأول: تفكيك العقد السلوكية الأولية.</li>
+                                <li>الباب الثاني: آليات التكيف مع المتغيرات.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn-restart" onclick="restartQuiz()">إعادة إجراء الاختبار 🔄</button>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 جميع الحقوق محفوظة للمنصة المعرفية الاستراتيجية العربية.</p>
+    </footer>
+
+    <script>
+        // مصفوفة الـ 20 سؤالاً السيكولوجية الكاملة الثابتة
+        const quizQuestions = [
+            { question: "1. عندما تقع مشكلة مفاجئة، هل تركز على البحث عن المخطئ أم تبحث مباشرة عن الحل العقلاني؟", options: [{text:"أبحث عن الحل والخطوات البديلة فوراً.", score:"A"}, {text:"أحاول استيعاب الموقف وتهدئة من حولي أولاً.", score:"B"}, {text:"أفضل الابتعاد قليلاً حتى تهدأ الأجواء العاصفة.", score:"C"}] },
+            { question: "2. كم ساعة تستطيع قضاؤها في القراءة أو العمل على مشروعك الخاص دون تشتت رقمي؟", options: [{text:"أكثر من 3 ساعات بتركيز عالٍ وانضباط.", score:"A"}, {text:"ساعة إلى ساعتين ثم أحتاج فترات راحة.", score:"B"}, {text:"أقل من ساعة وأجد صعوبة بمقاومة الهاتف.", score:"C"}] },
+            { question: "3. كيف تتعامل مع الانتقادات الحادة والمباشرة الموجهة لأفكارك أو مؤلفاتك؟", options: [{text:"أدرس النقد بموضوعية وأستفيد منه لتطوير أدواتي.", score:"A"}, {text:"أشعر بالضيق داخلياً لكني لا أظهر ذلك للآخرين.", score:"B"}, {text:"أتجنب النقاشات الحادة وأبتعد عن المنتقدين.", score:"C"}] },
+            { question: "4. عند التخطيط لمستقبلك المعرفي، ما هي الرؤية التي تتبناها؟", options: [{text:"أضع خططاً استراتيجية واضحة وطويلة المدى.", score:"A"}, {text:"أركز على تحقيق الأهداف القريبة والمرونة مع الواقع.", score:"B"}, {text:"أترك الأمور للظروف وأتعامل مع كل يوم بيومه.", score:"C"}] },
+            { question: "5. أي البيئات التالية تجد فيها أقصى درجات إنتاجيتك الفكرية؟", options: [{text:"العزلة التامة والمكتبات المنظمة والهدوء.", score:"A"}, {text:"العمل الجماعي التفاعلي وتبادل الأفكار.", score:"B"}, {text:"المقاهي والأماكن المفتوحة ذات الحركة الخفيفة.", score:"C"}] },
+            { question: "6. ما هو شعورك الداخلي عند اتخاذ قرارات مصيرية وصعبة تؤثر على محيطك؟", options: [{text:"أتحمل المسؤولية كاملة بثبات وثقة بناءً على المعطيات.", score:"A"}, {text:"أتردد كثيراً وأستشير المقربين قبل الحسم.", score:"B"}, {text:"أشعر بضغط نفسي شديد وأتمنى لو يتخذها غيري.", score:"C"}] },
+            { question: "7. كيف يظهر الانضباط الذاتي في جدولك اليومي؟", options: [{text:"ملتزم جداً بالاستيقاظ والمهام والخطط التي أضعها.", score:"A"}, {text:"ألتزم جزئياً وتحدث لي تقلبات بحسب المزاج.", score:"B"}, {text:"أكره القيود والجداول وأعمل بعشوائية وحرية.", score:"C"}] },
+            { question: "8. عندما تلاحظ انتشار فكرة أو رأي شائع بين الناس، كيف تتعامل معه؟", options: [{text:"أخضعه للنقد العلمي والتحليل قبل القبول أو الرفض.", score:"A"}, {text:"أتقبله إذا كان متوافقاً مع العادات والتقاليد العامة.", score:"B"}, {text:"أسايره تجنباً للدخول في جدالات عقيمة مع المجتمع.", score:"C"}] },
+            { question: "9. ما هي طريقتك الأساسية لمواجهة حالات الإحباط وتراجع الشغف؟", options: [{text:"العودة لدوافعي الكبرى وتذكر أهدافي الاستراتيجية.", score:"A"}, {text:"أخذ قسط من الراحة وممارسة أنشطة ترفيهية.", score:"B"}, {text:"الاستسلام للمشاعر حتى تزول من تلقاء نفسها.", score:"C"}] },
+            { question: "10. كيف تصف مهارتك في إدارة عواطفك أثناء الخلافات والنقاشات الساخنة？", options: [{text:"أفصل تماماً بين مشاعري وبين الحقائق العلمية المطروحة.", score:"A"}, {text:"أحاول ضبط نفسي لكن نبرة صوتي قد تكشف ضيقي.", score:"B"}, {text:"أنسحب فوراً لأن الخلافات تسبب لي إنهاكاً نفسياً.", score:"C"}] },
+            { question: "11. ما مدى اهتمامك بالقراءة في مجالات علم النفس وتكوّن السلوك البشري؟", options: [{text:"شغوف جداً وأعتبرها حجر الأساس لفهم الحياة وتطوير الذات.", score:"A"}, {text:"أقرأ فيها بشكل عابر عندما يصادقني مقال ممتع.", score:"B"}, {text:"لا تستهويني وأفضل الروايات أو الكتب الترفيهية.", score:"C"}] },
+            { question: "12. عندما تضع هدفاً وتفشل في تحقيقه من المحاولة الأولى، ماذا تفعل؟", options: [{text:"أعيد دراسة أسباب الفشل وأغير التكتيك فوراً.", score:"A"}, {text:"أحزن لفترة ثم أحاول مرة أخرى بنفس الطريقة.", score:"B"}, {text:"أتخلى عن الهدف وأبحث عن مسار آخر أسهل.", score:"C"}] },
+            { question: "13. كيف تقيم قدرتك على قول كلمة (لا) عندما تتعارض طلبات الآخرين مع وقتك؟", options: [{text:"أقولها بكل حزم ولباقة لحماية وقتي ومشاريعي.", score:"A"}, {text:"أجد حرجاً في بعض الأحيان وأوافق على حساب نفسي.", score:"B"}, {text:"لا أستطيع الرفض أبداً خوفاً من خسارة العلاقات.", score:"C"}] },
+            { question: "14. ما هو مفهومك الحقيقي للنجاح الشخصي？", options: [{text:"تحقيق السيادة المعرفية وترك إرث علمي وفكري للأجيال.", score:"A"}, {text:"الاستقرار المهني والأسري والعيش بسلام وهدوء.", score:"B"}, {text:"نيل رضا وإعجاب الناس والحصول على مكانة اجتماعية.", score:"C"}] },
+            { question: "15. كيف تتعامل مع فترات الفراغ أو الإجازات الطويلة؟", options: [{text:"أستغلها في تعلم مهارات جديدة أو تأليف وتطوير أفكار.", score:"A"}, {text:"أقسمها بالتساوي بين الراحة وإنجاز بعض المهام الخفيفة.", score:"B"}, {text:"أقضيها بالكامل في النوم ومتابعة وسائل الترفيه.", score:"C"}] },
+            { question: "16. ما مدى ثقتك في حدسك الشخصي وقدرتك الفكرية على تحليل الأحداث؟", options: [{text:"عالية جداً، لأنها مبنية على قراءات ونماذج علمية رصينة.", score:"A"}, {text:"متوسطة، وأفضل دائماً مراجعة آراء أصحاب الخبرة.", score:"B"}, {text:"ضعيفة، وأشعر بالتردد الدائم وتغيير القناعات بسرعة.", score:"C"}] },
+            { question: "17. عندما تشهد نقاشاً يحتوي على معلومات مغلوطة في تخصصك، كيف تتصرف؟", options: [{text:"أتدخل لتصحيح المعلومة بلباقة وبناءً على أدلة محكمة.", score:"A"}, {text:"أكتفي بالمشاهدة والتعجب دون إحراج الطرف الآخر.", score:"B"}, {text:"أتجاهل الأمر تماماً فكل شخص حر برأيه.", score:"C"}] },
+            { question: "18. كيف تصف علاقتك بالماضي والأخطاء السابقة التي ارتكبتها؟", options: [{text:"أغلقت الملف واستخرجت الدروس العلمية لتطوير الحاضر.", score:"A"}, {text:"تراودني بعض الذكريات وتسبب لي وخز ضمير أحياناً.", score:"B"}, {text:"أعيش أسيراً للندم وجلد الذات وتؤثر على خططي الحالية.", score:"C"}] },
+            { question: "19. ما هو موقفك من خوض التحديات والمخاطر الفكرية أو المهنية المدروسة؟", options: [{text:"أرحب بها جداً فالمخاطرة المحسوبة أساس القفزات المعرفية.", score:"A"}, {text:"أفضل البقاء في منطقة الأمان (Comfort Zone) لتجنب الخسارة.", score:"B"}, {text:"أخاف منها بشدة وأتراجع عند وجود أي نسبة فشل.", score:"C"}] },
+            { question: "20. أخيراً.. كيف ترى وتيرة نمو شخصيتك وتطور وعيك خلال السنوات الثلاث الأخيرة؟", options: [{text:"تغيرت جذرياً وأصبحت أكثر نضجاً وصلابة وعمقاً استراتيجياً.", score:"A"}, {text:"تغيرت طفيفاً بشكل طبيعي يتوافق مع تقدم العمر.", score:"B"}, {text:"أشعر بالركود الفكري ولم أضف شيئاً جوهرياً لمعارفي.", score:"C"}] }
+        ];
+
+        // قاعدة بيانات الصفحات التعريفية للكتب الثلاثة حسب النمط النفسي
+        const bookDatabase = {
+            "A": {
+                title: "نمط الشخصية الاستراتيجية والصلابة السيادية",
+                badge: "🛡️",
+                analysis: "أنت تمتلك وعياً حاداً وانضباطاً ذاتياً استثنائياً، مع عقلية نقدية ترفض التبعية المعرفية العشوائية وتفكك الأحداث ببراهين منطقية. تجيد حماية وقتك وفصل المشاعر عن مسار التطور التشغيلي، مما يجعلك شخصية قيادية بالفطرة قادرة على صياغة الاستراتيجيات المعقدة.",
+                bookTitle: "كتاب: هندسة الشخصية وبناء الصلابة الاستراتيجية",
+                bookCover: "📜",
+                bookDesc: "هذا الكتاب مصمم خصيصاً ليخاطب العقول القيادية والاستراتيجية؛ حيث يفصّل النظريات المتقدمة في السلوك البشري وكيفية اتخاذ القرارات المصيرية أثناء الأزمات العاصفة. يساعدك الكتاب في توجيه طاقاتك الانضباطية العالية لبناء مشاريع فكرية مستدامة وحماية جبهتك الداخلية من المثالية المعطلة للإنتاج.",
+                chapters: [
+                    "الفصل الأول: معمارية الوعي وبناء مركز التحكم الداخلي العقلاني.",
+                    "الفصل الثاني: سيكولوجية الجماهير وإدارة الأزمات السيادية والحاسمة.",
+                    "الفصل الثالث: هندسة القرارات المعقدة في بيئات الضغوط الحرجة.",
+                    "الفصل الرابع: النضج السلوكي وحماية الأهداف طويلة المدى من التشتت."
+                ]
+            },
+            "B": {
+                title: "نمط الشخصية المتكيفة والديناميكية المرنة",
+                badge: "⚖️",
+                analysis: "أنت تمثل النمط المعتدل والمتوازن في التفاعل مع المجتمع والبيئة. تمتلك مهارة ممتازة للاستماع والتحليل الهادئ قبل اتخاذ المواقف، مما يحميك من التسرع أو الاحتراق النفسي المبكر. مرونتك العالية تمنحك استقراراً أسرياً ومهنياً متميزاً، ولكنك تحتاج لشحذ مهارة الحسم الفكري السريع لتسريع وتيرة نهضتك الفكرية.",
+                bookTitle: "كتاب: دليل التوازن النفسي والتكامل السلوكي في بيئة العمل",
+                bookCover: "🗺️",
+                bookDesc: "مرجع تطبيقي شامل يشرح كيفية الموازنة بين متطلبات الحياة اليومية والاجتماعية وبين الطموحات العلمية الكبرى. يركز الكتاب على تحويل المرونة الطبيعية في نمطك إلى قوى إنتاجية استباقية، ويدلك على خطوات عملية لجدولة المهام المعرفية الصعبة دون ضغط أو إحباط نفسى.",
+                chapters: [
+                    "الفصل الأول: مرونة التكيف النفسي وكيف تحمي أفكارك من ركود المزاج.",
+                    "الفصل الثاني: مهارات التواصل الحسي وتأثيرها على صقل الكاريزما الاجتماعية.",
+                    "الفصل الثالث: صناعة العادات الفكرية المستمرة والتغلب على فترات الفتور.",
+                    "الفصل الرابع: الانتقال السلوكي من مربع الأمان الروتيني إلى مربع التميز."
+                ]
+            },
+            "C": {
+                title: "نمط الشخصية الحساسة والمستجيبة للمؤثرات",
+                badge: "🌊",
+                analysis: "تمتلك وعياً وجدانياً عميقاً وحساسية استثنائية تجاه المثيرات والبيئات المحيطة بك. تفهم البنى المشاعرية للآخرين بذكاء عاطفي عالٍ جداً. إلا أن هذا التدفق المشاعري قد يجعلك في بعض الأحيان عرضة لجلد الذات، والوقوع تحت ضغوط المجتمع، والتشتت الرقمي الذي يعطل نموك الفكري المستقل.",
+                bookTitle: "كتاب: بناء الدوع النفسية والمناعة السيكولوجية العميقة",
+                bookDesc: "مؤلف سيكولوجي مخصص يهدف لحمايتك ودعم نموك الداخلي. يعلمك الكتاب خطوة بخطوة كيف تفصل مشاعرك الإنسانية النبيلة عن نقد الآخرين الجارح، وكيف تضع حدوداً نفسية صارمة لحفظ وقتك وطاقتك من الاستنزاف، والتحرر التام من القلق الوجودي والتشتت الرقمي الحديث.",
+                chapters: [
+                    "الفصل الأول: تشريح الحساسية الوجدانية وكيف تحولها لمصدر قوة فكرية.",
+                    "الفصل الثاني: سيكولوجية 'لا' الحازمة والذكية لحماية الوقت والمشاريع.",
+                    "الفصل الثالث: التخلص الآمن من عقارب القلق الوجودي وجلد الذات اللاواعي.",
+                    "الفصل Fourth: بناء المناعة السلوكية الصلبة في مواجهة الاغتراب الرقمي."
+                ]
+            }
+        };
+
+        let currentQuestionIndex = 0;
+        let scoresCounter = { A: 0, B: 0, C: 0 };
+
+        function initQuiz() {
+            currentQuestionIndex = 0;
+            scoresCounter = { A: 0, B: 0, C: 0 };
+            document.getElementById('quizProgressContainer').classList.remove('hidden');
+            document.getElementById('questionView').classList.remove('hidden');
+            document.getElementById('resultView').classList.add('hidden');
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const currentQuestion = quizQuestions[currentQuestionIndex];
+            
+            document.getElementById('questionNumber').innerText = `السؤال ${currentQuestionIndex + 1} من ${quizQuestions.length}`;
+            const progressPercent = (currentQuestionIndex / quizQuestions.length) * 100;
+            document.getElementById('progressBar').style.width = `${progressPercent}%`;
+            
+            document.getElementById('questionText').innerText = currentQuestion.question;
+            
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            currentQuestion.options.forEach(option => {
+                const button = document.createElement('button');
+                button.className = 'option-btn';
+                button.innerText = option.text;
+                button.onclick = () => handleOptionClick(option.score);
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        function handleOptionClick(score) {
+            scoresCounter[score]++;
+            currentQuestionIndex++;
+            
+            if (currentQuestionIndex < quizQuestions.length) {
+                renderQuestion();
+            } else {
+                showQuizResults();
+            }
+        }
+
+        function showQuizResults() {
+            document.getElementById('progressBar').style.width = '100%';
+            document.getElementById('quizProgressContainer').classList.add('hidden');
+            document.getElementById('questionView').classList.add('hidden');
+            document.getElementById('resultView').classList.remove('hidden');
+            
+            // حساب وتحديد الحرف المهيمن حسابياً
+            let dominantPattern = 'A';
+            let maxScore = scoresCounter.A;
+            
+            if (scoresCounter.B > maxScore) { dominantPattern = 'B'; maxScore = scoresCounter.B; }
+            if (scoresCounter.C > maxScore) { dominantPattern = 'C'; }
+            
+            const bookPageData = bookDatabase[dominantPattern];
+            
+            // عرض النتيجة والتقرير النفسي المخصص
+            document.getElementById('resultBadge').innerText = bookPageData.badge;
+            document.getElementById('resultTitle').innerText = bookPageData.title;
+            document.getElementById('resultAnalysis').innerText = bookPageData.analysis;
+            
+            // تعبئة البيانات في الصفحة التعريفية للكتاب المقترح ديناميكياً
+            document.getElementById('bookCoverIcon').innerText = bookPageData.bookCover;
+            document.getElementById('bookTitle').innerText = bookPageData.bookTitle;
+            document.getElementById('bookDesc').innerText = bookPageData.bookDesc;
+            
+            // بناء قائمة فصول الفهرس بداخل الكود
+            const chaptersListContainer = document.getElementById('bookChaptersList');
+            chaptersListContainer.innerHTML = '';
+            bookPageData.chapters.forEach(chapterText => {
+                const li = document.createElement('li');
+                li.innerText = chapterText;
+                chaptersListContainer.appendChild(li);
+            });
+        }
+
+        function restartQuiz() { initQuiz(); }
+        initQuiz();
+    </script>
+</body>
+</html>
